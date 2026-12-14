@@ -3,6 +3,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Plus, Pencil, Trash2, X, Upload, CheckCircle2, XCircle } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
+import Pagination from '../../../Components/Common/Pagination';
 
 export default function Index({ clients = [], status }) {
     const [modalOpen, setModalOpen] = useState(false);
@@ -90,7 +91,7 @@ export default function Index({ clients = [], status }) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                            {clients.map((item) => (
+                            {(clients.data || clients).map((item) => (
                                 <tr key={item.id} className="hover:bg-slate-50">
                                     <td className="px-5 py-3 flex items-center gap-3">
                                         {item.image && <img src={item.image} alt={item.name} className="h-8 w-auto object-contain" />}
@@ -112,6 +113,7 @@ export default function Index({ clients = [], status }) {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination links={clients.links} />
                 </div>
             </div>
 

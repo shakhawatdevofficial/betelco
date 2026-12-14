@@ -15,6 +15,7 @@ class WhyChooseUsRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
+            'icon' => ['nullable', 'string', 'max:50'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['boolean'],
         ];

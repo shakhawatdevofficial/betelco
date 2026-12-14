@@ -3,6 +3,8 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Plus, Pencil, Trash2, X, Upload, CheckCircle2, XCircle } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
+import RichTextEditor from '../../../Components/Admin/RichTextEditor';
+import Pagination from '../../../Components/Common/Pagination';
 
 export default function Index({ projects = [], status }) {
     const [modalOpen, setModalOpen] = useState(false);
@@ -13,7 +15,10 @@ export default function Index({ projects = [], status }) {
 
     const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
         title: '',
+        capacity: '',
         location: '',
+        client: '',
+        description: '',
         image: null,
         sort_order: 0,
         is_active: true,
@@ -32,7 +37,10 @@ export default function Index({ projects = [], status }) {
         clearErrors();
         setData({
             title: item.title || '',
+            capacity: item.capacity || '',
             location: item.location || '',
+            client: item.client || '',
+            description: item.description || '',
             image: null,
             sort_order: item.sort_order ?? 0,
             is_active: Boolean(item.is_active),
@@ -91,7 +99,7 @@ export default function Index({ projects = [], status }) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                            {projects.map((item) => (
+                            {(projects.data || projects).map((item) => (
                                 <tr key={item.id} className="hover:bg-slate-50">
                                     <td className="px-5 py-3"><img src={item.image} alt={item.title} className="w-20 h-12 object-cover rounded-lg border border-slate-200" /></td>
                                     <td className="px-5 py-3">
@@ -114,6 +122,7 @@ export default function Index({ projects = [], status }) {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination links={projects.links} />
                 </div>
             </div>
 
@@ -139,9 +148,23 @@ export default function Index({ projects = [], status }) {
                                 <label className="block text-xs font-bold text-[#0B2847] mb-1">Project Title *</label>
                                 <input type="text" value={data.title} onChange={(e) => setData('title', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
                             </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-bold text-[#0B2847] mb-1">Capacity / Scope</label>
+                                    <input type="text" value={data.capacity} onChange={(e) => setData('capacity', e.target.value)} placeholder="e.g. 1250 kVA Substation" className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-bold text-[#0B2847] mb-1">Location *</label>
+                                    <input type="text" value={data.location} onChange={(e) => setData('location', e.target.value)} placeholder="e.g. Mohakhali, Dhaka" className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+                                </div>
+                            </div>
                             <div>
-                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Location *</label>
-                                <input type="text" value={data.location} onChange={(e) => setData('location', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Client</label>
+                                <input type="text" value={data.client} onChange={(e) => setData('client', e.target.value)} placeholder="e.g. Bay Developments Ltd." className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Description</label>
+                                <RichTextEditor value={data.description} onChange={(val) => setData('description', val)} />
                             </div>
                             <div className="flex items-center justify-between pt-2">
                                 <div className="flex items-center gap-4">

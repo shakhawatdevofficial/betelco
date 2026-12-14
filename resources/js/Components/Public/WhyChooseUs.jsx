@@ -8,9 +8,27 @@ import {
     BatteryCharging,
     PenTool,
     Settings,
+    ShieldCheck,
+    Award,
+    Clock,
+    CheckCircle2,
 } from 'lucide-react';
 
 const icons = [Zap, Wrench, ToggleRight, Droplets, ClipboardCheck, BatteryCharging, PenTool, Settings];
+const iconMap = {
+    Zap,
+    Wrench,
+    ToggleRight,
+    Droplets,
+    ClipboardCheck,
+    BatteryCharging,
+    PenTool,
+    Settings,
+    ShieldCheck,
+    Award,
+    Clock,
+    CheckCircle2,
+};
 
 export default function WhyChooseUs({ items = [] }) {
     if (!items.length) return null;
@@ -31,7 +49,7 @@ export default function WhyChooseUs({ items = [] }) {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 mb-10">
                     {items.map((item, idx) => {
-                        const Icon = icons[idx % icons.length];
+                        const Icon = (item.icon && iconMap[item.icon]) || icons[idx % icons.length];
                         return (
                             <div
                                 key={item.id ?? idx}

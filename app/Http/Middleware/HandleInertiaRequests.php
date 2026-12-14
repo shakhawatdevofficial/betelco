@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\AdminNotification;
 use App\Models\ContactSetting;
+use App\Models\Resource;
 use App\Models\NavItem;
 use App\Models\ProductCategory;
 use App\Models\SiteSetting;
@@ -54,6 +55,7 @@ class HandleInertiaRequests extends Middleware
             'contact' => fn () => ContactSetting::first(),
             'productCategories' => fn () => ProductCategory::orderBy('sort_order')->get(['id', 'name', 'slug']),
             'siteSettings' => fn () => SiteSetting::first(),
+            'brochureUrl' => fn () => Resource::where('is_active', true)->orderBy('sort_order')->value('file_path'),
             'socialLinks' => fn () => SocialLink::where('is_active', true)->orderBy('sort_order')->get(),
             'notifications' => fn () => $request->user()
                 ? [

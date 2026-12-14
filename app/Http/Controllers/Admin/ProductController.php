@@ -17,7 +17,7 @@ class ProductController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Products/Index', [
-            'products' => Product::with('category')->orderBy('sort_order')->latest()->get(),
+            'products' => Product::with('category')->orderBy('sort_order')->latest()->paginate(20),
             'categories' => ProductCategory::orderBy('sort_order')->get(['id', 'name']),
             'status' => session('status'),
         ]);

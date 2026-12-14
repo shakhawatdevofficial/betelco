@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\EmailSettingController;
+use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\SocialLinkController;
@@ -38,19 +39,26 @@ use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\PageController;
 use App\Http\Controllers\Web\PhotoGalleryController;
 use App\Http\Controllers\Web\ProductController as WebProductController;
+use App\Http\Controllers\Web\ProjectController as WebProjectController;
 use App\Http\Controllers\Web\QuoteController;
 use App\Http\Controllers\Web\ServiceController as WebServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1')->name('contact.store');
 Route::get('/quote', [QuoteController::class, 'index'])->name('quote');
-Route::post('/quote', [QuoteController::class, 'store'])->name('quote.store');
+Route::post('/quote', [QuoteController::class, 'store'])->middleware('throttle:10,1')->name('quote.store');
 Route::get('/careers', [CareerController::class, 'index'])->name('careers');
 Route::get('/photo-gallery', [PhotoGalleryController::class, 'index'])->name('photo-gallery');
 Route::get('/products', [WebProductController::class, 'index'])->name('products.index');
 Route::get('/products/{slug}', [WebProductController::class, 'show'])->name('products.show');
+Route::get('/projects/{slug}', [WebProjectController::class, 'show'])->name('projects.show');
+Route::get('/clientele', function () {
+    return \Inertia\Inertia::render('Public/Clientele', [
+        'clients' => \App\Models\Client::where('is_active', true)->orderBy('sort_order')->get(),
+    ]);
+})->name('clientele.index');
 Route::get('/services', [WebServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{slug}', [WebServiceController::class, 'show'])->name('services.show');
 Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
@@ -60,13 +68,13 @@ Route::prefix('admin')->group(function () {
 
     Route::middleware('guest')->group(function () {
         Route::get('/login', [LoginController::class, 'create'])->name('login');
-        Route::post('/login', [LoginController::class, 'store']);
+        Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
 
         Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
-        Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
+        Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->middleware('throttle:5,1')->name('password.email');
 
         Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
-        Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
+        Route::post('/reset-password', [ResetPasswordController::class, 'store'])->middleware('throttle:5,1')->name('password.update');
     });
 
     Route::middleware('auth')->group(function () {
@@ -227,6 +235,10 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/settings', [SiteSettingController::class, 'edit'])->name('admin.settings.edit');
         Route::post('/settings', [SiteSettingController::class, 'update'])->name('admin.settings.update');
+        Route::get('/videos', [VideoController::class, 'index'])->name('admin.videos.index');
+        Route::post('/videos', [VideoController::class, 'store'])->name('admin.videos.store');
+        Route::post('/videos/{video}', [VideoController::class, 'update'])->name('admin.videos.update');
+        Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('admin.videos.destroy');
         Route::get('/email-settings', [EmailSettingController::class, 'edit'])->name('admin.email-settings.edit');
         Route::post('/email-settings', [EmailSettingController::class, 'update'])->name('admin.email-settings.update');
 

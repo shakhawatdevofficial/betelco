@@ -19,7 +19,10 @@ class ProjectRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:255'],
+            'capacity' => ['nullable', 'string', 'max:255'],
             'location' => ['required', 'string', 'max:255'],
+            'client' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
             'image' => $imageRule,
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['boolean'],

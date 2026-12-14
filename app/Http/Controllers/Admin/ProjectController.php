@@ -16,7 +16,7 @@ class ProjectController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Projects/Index', [
-            'projects' => Project::orderBy('sort_order')->latest()->get(),
+            'projects' => Project::orderBy('sort_order')->latest()->paginate(20),
             'status' => session('status'),
         ]);
     }

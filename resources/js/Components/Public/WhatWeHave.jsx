@@ -18,14 +18,14 @@ export default function WhatWeHave({ categories = [] }) {
                     <span className="h-px w-12 bg-slate-300" />
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 mb-10">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 mb-12">
                     {categories.map((cat) => (
                         <Link
                             key={cat.id}
                             href={`/products?category=${cat.slug}`}
                             className="flex flex-col items-center group"
                         >
-                            <div className="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-xs group-hover:border-[#F26522] flex items-center justify-center mb-3 p-3 transition-colors overflow-hidden">
+                            <div className="w-28 h-28 flex items-center justify-center mb-4">
                                 {cat.image ? (
                                     <img
                                         src={cat.image}
@@ -34,12 +34,12 @@ export default function WhatWeHave({ categories = [] }) {
                                     />
                                 ) : (
                                     <Zap
-                                        className="w-10 h-10 text-slate-700 group-hover:text-[#F26522] transition-colors"
-                                        strokeWidth={1.6}
+                                        className="w-14 h-14 text-slate-600 group-hover:text-[#F26522] transition-colors"
+                                        strokeWidth={1.5}
                                     />
                                 )}
                             </div>
-                            <p className="text-xs sm:text-sm font-semibold text-[#0B2847] group-hover:text-[#F26522] transition-colors">
+                            <p className="text-xs sm:text-sm font-medium text-slate-600 group-hover:text-[#F26522] transition-colors">
                                 {cat.name}
                             </p>
                         </Link>

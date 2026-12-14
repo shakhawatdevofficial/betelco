@@ -16,6 +16,7 @@ export default function Home({
     founderMessage,
     categories,
     projects,
+    videos,
     whyChooseUs,
     clients,
 }) {
@@ -26,7 +27,7 @@ export default function Home({
             <AboutSection about={about} />
             <FounderMessage founder={founderMessage} />
             <WhatWeHave categories={categories} />
-            <VideoGallery />
+            <VideoGallery videos={videos} />
             <WhyChooseUs items={whyChooseUs} />
             <ProjectSection projects={projects} />
             <ClienteleSection clients={clients} />

@@ -21,28 +21,30 @@ const defaultClients = [
     { name: 'LABAID PHARMA', color: 'text-indigo-700' },
 ];
 
-export default function ClienteleSection({ clients = defaultClients }) {
+export default function ClienteleSection({ clients = defaultClients, showHeader = true }) {
     return (
         <section className="py-16 bg-white">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
-                <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center gap-2 mb-3">
-                        <span className="text-[#F26522] font-extrabold text-lg leading-none">/</span>
-                        <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide uppercase text-[#0B2847]">
-                            OUR CLIENTS
-                        </h2>
-                    </div>
+                {showHeader && (
+                    <div className="text-center mb-10">
+                        <div className="inline-flex items-center justify-center gap-2 mb-3">
+                            <span className="text-[#F26522] font-extrabold text-lg leading-none">/</span>
+                            <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide uppercase text-[#0B2847]">
+                                OUR CLIENTS
+                            </h2>
+                        </div>
 
-                    {/* Divider with small orange icon */}
-                    <div className="flex items-center justify-center gap-3">
-                        <span className="h-px w-12 bg-slate-200" />
-                        <span className="w-7 h-7 rounded bg-[#F26522] text-white flex items-center justify-center">
-                            <Handshake className="w-4 h-4" />
-                        </span>
-                        <span className="h-px w-12 bg-slate-200" />
+                        {/* Divider with small orange icon */}
+                        <div className="flex items-center justify-center gap-3">
+                            <span className="h-px w-12 bg-slate-200" />
+                            <span className="w-7 h-7 rounded bg-[#F26522] text-white flex items-center justify-center">
+                                <Handshake className="w-4 h-4" />
+                            </span>
+                            <span className="h-px w-12 bg-slate-200" />
+                        </div>
                     </div>
-                </div>
+                )}
 
                 {/* Logo Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 border-t border-l border-slate-200">
@@ -55,7 +57,7 @@ export default function ClienteleSection({ clients = defaultClients }) {
                                 <img
                                     src={client.image}
                                     alt={client.name}
-                                    className="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all"
+                                    className="max-h-10 w-auto object-contain transition-all"
                                 />
                             ) : (
                                 <span

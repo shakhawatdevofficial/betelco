@@ -1,8 +1,41 @@
 import { useState } from 'react';
 import { Head, router, useForm } from '@inertiajs/react';
-import { Plus, Pencil, Trash2, X, CheckCircle2, XCircle } from 'lucide-react';
+import {
+    Plus,
+    Pencil,
+    Trash2,
+    X,
+    CheckCircle2,
+    XCircle,
+    Zap,
+    Wrench,
+    ToggleRight,
+    Droplets,
+    ClipboardCheck,
+    BatteryCharging,
+    PenTool,
+    Settings,
+    ShieldCheck,
+    Award,
+    Clock,
+} from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
+
+const ICON_OPTIONS = [
+    { key: 'Zap', Icon: Zap },
+    { key: 'Wrench', Icon: Wrench },
+    { key: 'ToggleRight', Icon: ToggleRight },
+    { key: 'Droplets', Icon: Droplets },
+    { key: 'ClipboardCheck', Icon: ClipboardCheck },
+    { key: 'BatteryCharging', Icon: BatteryCharging },
+    { key: 'PenTool', Icon: PenTool },
+    { key: 'Settings', Icon: Settings },
+    { key: 'ShieldCheck', Icon: ShieldCheck },
+    { key: 'Award', Icon: Award },
+    { key: 'Clock', Icon: Clock },
+    { key: 'CheckCircle2', Icon: CheckCircle2 },
+];
 
 export default function Index({ items = [], status }) {
     const [modalOpen, setModalOpen] = useState(false);
@@ -10,12 +43,12 @@ export default function Index({ items = [], status }) {
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
 
-    const { data, setData, post, processing, reset } = useForm({ title: '', sort_order: 0, is_active: true });
+    const { data, setData, post, processing, reset } = useForm({ title: '', icon: 'Zap', sort_order: 0, is_active: true });
 
-    const openCreate = () => { setEditing(null); reset(); setModalOpen(true); };
+    const openCreate = () => { setEditing(null); reset(); setData({ title: '', icon: 'Zap', sort_order: 0, is_active: true }); setModalOpen(true); };
     const openEdit = (item) => {
         setEditing(item);
-        setData({ title: item.title, sort_order: item.sort_order ?? 0, is_active: Boolean(item.is_active) });
+        setData({ title: item.title, icon: item.icon || 'Zap', sort_order: item.sort_order ?? 0, is_active: Boolean(item.is_active) });
         setModalOpen(true);
     };
 
@@ -93,18 +126,38 @@ export default function Index({ items = [], status }) {
                                 <label className="block text-xs font-bold text-[#0B2847] mb-1">Title *</label>
                                 <input type="text" value={data.title} onChange={(e) => setData('title', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
                             </div>
-                            <div className="flex items-center justify-between pt-2">
-                                <div className="flex items-center gap-4">
-                                    <div>
-                                        <label className="block text-xs font-bold text-[#0B2847] mb-1">Order</label>
-                                        <input type="number" value={data.sort_order} onChange={(e) => setData('sort_order', e.target.value)} className="w-20 px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+                            <div>
+                                        <label className="block text-xs font-bold text-[#0B2847] mb-1.5">Select Icon</label>
+                                        <div className="grid grid-cols-6 gap-2">
+                                            {ICON_OPTIONS.map(({ key, Icon }) => (
+                                                <button
+                                                    key={key}
+                                                    type="button"
+                                                    onClick={() => setData('icon', key)}
+                                                    className={`p-2.5 rounded-lg border flex items-center justify-center cursor-pointer transition-colors ${
+                                                        data.icon === key
+                                                            ? 'bg-[#F26522]/10 border-[#F26522] text-[#F26522]'
+                                                            : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                                                    }`}
+                                                    title={key}
+                                                >
+                                                    <Icon className="w-5 h-5" />
+                                                </button>
+                                            ))}
+                                        </div>
                                     </div>
-                                    <label className="flex items-center gap-2 text-sm font-semibold text-[#0B2847] mt-5 cursor-pointer">
-                                        <input type="checkbox" checked={data.is_active} onChange={(e) => setData('is_active', e.target.checked)} className="rounded border-slate-300 text-[#F26522]" /> Active
-                                    </label>
-                                </div>
-                                <button type="submit" disabled={processing} className="bg-[#F26522] hover:bg-[#d95417] text-white text-sm font-bold px-6 py-2.5 rounded-lg cursor-pointer">Save</button>
-                            </div>
+                                    <div className="flex items-center justify-between pt-2">
+                                        <div className="flex items-center gap-4">
+                                            <div>
+                                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Sort Order</label>
+                                                <input type="number" value={data.sort_order} onChange={(e) => setData('sort_order', e.target.value)} className="w-20 px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+                                            </div>
+                                            <label className="flex items-center gap-2 text-sm font-semibold text-[#0B2847] mt-5 cursor-pointer">
+                                                <input type="checkbox" checked={data.is_active} onChange={(e) => setData('is_active', e.target.checked)} className="rounded border-slate-300 text-[#F26522]" /> Active
+                                            </label>
+                                        </div>
+                                        <button type="submit" disabled={processing} className="bg-[#F26522] hover:bg-[#d95417] text-white text-sm font-bold px-6 py-2.5 rounded-lg cursor-pointer">Save</button>
+                                    </div>
                         </form>
                     </div>
                 </div>

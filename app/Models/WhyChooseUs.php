@@ -8,7 +8,7 @@ class WhyChooseUs extends Model
 {
     protected $table = 'why_choose_us';
 
-    protected $fillable = ['title', 'sort_order', 'is_active'];
+    protected $fillable = ['title', 'icon', 'sort_order', 'is_active'];
 
     protected function casts(): array
     {

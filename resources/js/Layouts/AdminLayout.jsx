@@ -37,23 +37,20 @@ const navGroups = [
     {
         title: 'Website Content',
         items: [
+            { label: 'Navbar Menu', href: '/admin/nav-items', icon: Menu },
             { label: 'Hero Sliders', href: '/admin/sliders', icon: Images },
-            { label: 'Trust Badges', href: '/admin/trust-badges', icon: ShieldCheck },
             { label: 'About Section', href: '/admin/about', icon: Info },
             { label: "Founder's Message", href: '/admin/founder-message', icon: User },
             { label: 'Product Categories', href: '/admin/categories', icon: FolderTree },
             { label: 'Products', href: '/admin/products', icon: Package },
-            { label: 'Services', href: '/admin/services', icon: Layers },
-            { label: 'Solutions', href: '/admin/solutions', icon: Layers },
-            { label: 'Manufacturing', href: '/admin/manufacturing-process', icon: Factory },
-            { label: 'Projects', href: '/admin/projects', icon: FolderKanban },
-            { label: 'Photo Gallery', href: '/admin/photo-gallery', icon: Images },
+            { label: 'Video Gallery', href: '/admin/videos', icon: Images },
             { label: 'Why Choose Us', href: '/admin/why-choose-us', icon: CheckSquare },
-            { label: 'News & Updates', href: '/admin/news', icon: Newspaper },
-            { label: 'Resources (PDF)', href: '/admin/resources', icon: FileText },
+            { label: 'Projects', href: '/admin/projects', icon: FolderKanban },
+            { label: 'Clients', href: '/admin/clients', icon: Handshake },
+            { label: 'Services', href: '/admin/services', icon: Layers },
+            { label: 'Photo Gallery', href: '/admin/photo-gallery', icon: Images },
             { label: 'Careers', href: '/admin/careers', icon: Briefcase },
             { label: 'Pages', href: '/admin/pages', icon: FileText },
-            { label: 'Clients', href: '/admin/clients', icon: Handshake },
         ],
     },
     {
@@ -66,7 +63,6 @@ const navGroups = [
     {
         title: 'System',
         items: [
-            { label: 'Navbar Menu', href: '/admin/nav-items', icon: Menu },
             { label: 'Social Media', href: '/admin/social-links', icon: Handshake },
             { label: 'Contact Info', href: '/admin/contact-settings', icon: Mail },
             { label: 'Email Settings', href: '/admin/email-settings', icon: Mail },
@@ -82,8 +78,25 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
     const [notifOpen, setNotifOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [searchOpen, setSearchOpen] = useState(false);
     const navRef = useRef(null);
     const { post } = useForm();
+
+    const allSearchLinks = [
+        ...navGroups.flatMap((section) =>
+            section.items.map((item) => ({ ...item, section: section.title }))
+        ),
+        { label: 'Notifications', href: '/admin/notifications', icon: Bell, section: 'Account' },
+        { label: 'Profile', href: '/admin/profile', icon: User, section: 'Account' },
+        { label: 'Change Password', href: '/admin/change-password', icon: Settings, section: 'Account' },
+    ];
+
+    const searchResults = searchQuery.trim()
+        ? allSearchLinks.filter((item) =>
+              item.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
+          )
+        : [];
 
     useEffect(() => {
         if (navRef.current) {
@@ -202,13 +215,54 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
 
                     <div className="flex items-center gap-3 sm:gap-4">
                         {/* Search */}
-                        <div className="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-1.5 w-64">
-                            <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
-                            <input
-                                type="text"
-                                placeholder="Search..."
-                                className="bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none w-full"
-                            />
+                        <div className="relative hidden md:block w-64">
+                            <div className="flex items-center bg-slate-100 rounded-lg px-3 py-1.5">
+                                <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
+                                <input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => {
+                                        setSearchQuery(e.target.value);
+                                        setSearchOpen(true);
+                                    }}
+                                    onFocus={() => setSearchOpen(true)}
+                                    onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
+                                    placeholder="Search..."
+                                    className="bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none w-full"
+                                />
+                            </div>
+                            {searchOpen && searchQuery.trim() && (
+                                <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50 max-h-72 overflow-y-auto">
+                                    {searchResults.length > 0 ? (
+                                        searchResults.map((item) => {
+                                            const Icon = item.icon;
+                                            return (
+                                                <Link
+                                                    key={item.href}
+                                                    href={item.href}
+                                                    onClick={() => {
+                                                        setSearchQuery('');
+                                                        setSearchOpen(false);
+                                                    }}
+                                                    className="flex items-center justify-between px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#F26522] transition-colors"
+                                                >
+                                                    <span className="flex items-center gap-2.5 font-medium">
+                                                        <Icon className="w-4 h-4 text-slate-400" />
+                                                        {item.label}
+                                                    </span>
+                                                    <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                                                        {item.section}
+                                                    </span>
+                                                </Link>
+                                            );
+                                        })
+                                    ) : (
+                                        <p className="px-3.5 py-2.5 text-xs text-slate-400 text-center">
+                                            No matching pages found.
+                                        </p>
+                                    )}
+                                </div>
+                            )}
                         </div>
 
                         {/* Notifications */}

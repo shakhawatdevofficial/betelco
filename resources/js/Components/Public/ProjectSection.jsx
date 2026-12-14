@@ -1,8 +1,9 @@
 import { useRef } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { FileText, Zap, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
 export default function ProjectSection({ projects = [] }) {
+    const { brochureUrl } = usePage().props;
     const scrollRef = useRef(null);
 
     if (!projects.length) return null;
@@ -31,13 +32,26 @@ export default function ProjectSection({ projects = [] }) {
                     <span className="h-px w-12 bg-slate-300" />
                 </div>
 
-                <Link
-                    href="/resources"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B2847] hover:text-[#F26522] transition-colors"
-                >
-                    <FileText className="w-5 h-5 text-red-600" />
-                    <span>Download Brochure</span>
-                </Link>
+                {brochureUrl ? (
+                    <a
+                        href={brochureUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B2847] hover:text-[#F26522] transition-colors"
+                    >
+                        <FileText className="w-5 h-5 text-red-600" />
+                        <span>Download Brochure</span>
+                    </a>
+                ) : (
+                    <Link
+                        href="/resources"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B2847] hover:text-[#F26522] transition-colors"
+                    >
+                        <FileText className="w-5 h-5 text-red-600" />
+                        <span>Download Brochure</span>
+                    </Link>
+                )}
             </div>
 
             {/* Full-Width Edge-to-Edge 5-Column Strip */}
@@ -74,13 +88,23 @@ export default function ProjectSection({ projects = [] }) {
                             </div>
 
                             {/* Bottom Gold Strip */}
-                            <div className="bg-[#E5B332] text-slate-900 px-5 py-6 min-h-[120px]">
+                            <div className="bg-[#E5B332] text-slate-900 px-5 py-6 min-h-[140px]">
                                 <h3 className="text-sm font-extrabold leading-snug mb-2">
                                     Project: {project.title}
                                 </h3>
+                                {project.capacity && (
+                                    <p className="text-xs font-medium text-slate-900">
+                                        {project.capacity}
+                                    </p>
+                                )}
                                 <p className="text-xs font-medium text-slate-900">
                                     Location: {project.location}
                                 </p>
+                                {project.client && (
+                                    <p className="text-xs font-medium text-slate-900">
+                                        Client: {project.client}
+                                    </p>
+                                )}
                             </div>
                         </Link>
                     ))}

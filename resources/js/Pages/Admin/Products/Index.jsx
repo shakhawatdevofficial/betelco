@@ -3,6 +3,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Plus, Pencil, Trash2, X, Upload, CheckCircle2, XCircle } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
+import Pagination from '../../../Components/Common/Pagination';
 import RichTextEditor from '../../../Components/Admin/RichTextEditor';
 
 export default function Index({ products = [], categories = [], status }) {
@@ -105,7 +106,7 @@ export default function Index({ products = [], categories = [], status }) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                            {products.map((item) => (
+                            {(products.data || products).map((item) => (
                                 <tr key={item.id} className="hover:bg-slate-50">
                                     <td className="px-5 py-3">
                                         <img src={item.image} alt={item.name} className="w-20 h-12 object-cover rounded-lg border border-slate-200" />
@@ -148,6 +149,7 @@ export default function Index({ products = [], categories = [], status }) {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination links={products.links} />
                 </div>
             </div>
 

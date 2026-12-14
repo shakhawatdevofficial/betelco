@@ -15,7 +15,7 @@ class ClientController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Clients/Index', [
-            'clients' => Client::orderBy('sort_order')->latest()->get(),
+            'clients' => Client::orderBy('sort_order')->latest()->paginate(20),
             'status' => session('status'),
         ]);
     }

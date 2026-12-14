@@ -3,51 +3,44 @@ import {
     Package,
     FolderKanban,
     MessageSquareQuote,
-    Newspaper,
+    Handshake,
     Plus,
     ArrowUpRight,
     Settings,
 } from 'lucide-react';
 import AdminLayout from '../../Layouts/AdminLayout';
 
-const statCards = [
-    {
-        label: 'Total Products',
-        value: '5',
-        change: 'Active catalog',
-        icon: Package,
-        color: 'bg-orange-50 text-[#F26522]',
-    },
-    {
-        label: 'Completed Projects',
-        value: '200+',
-        change: '4 featured on home',
-        icon: FolderKanban,
-        color: 'bg-blue-50 text-[#0B2847]',
-    },
-    {
-        label: 'Quote Requests',
-        value: '12',
-        change: '3 pending review',
-        icon: MessageSquareQuote,
-        color: 'bg-emerald-50 text-emerald-600',
-    },
-    {
-        label: 'News & Updates',
-        value: '4',
-        change: 'Published articles',
-        icon: Newspaper,
-        color: 'bg-purple-50 text-purple-600',
-    },
-];
-
-const recentQuotes = [
-    { id: 1, name: 'Rahim Steel Mills', product: 'Power Transformer (5 MVA)', date: 'Dec 12, 2026', status: 'Pending' },
-    { id: 2, name: 'Padma Textile Ltd.', product: 'Distribution Transformer (500 kVA)', date: 'Dec 10, 2026', status: 'Reviewed' },
-    { id: 3, name: 'City Commercial Tower', product: 'Dry Type Transformer (1000 kVA)', date: 'Dec 08, 2026', status: 'Responded' },
-];
-
-export default function Dashboard() {
+export default function Dashboard({ stats = {}, recentQuotes = [] }) {
+    const statCards = [
+        {
+            label: 'Total Products',
+            value: stats.totalProducts ?? 0,
+            change: `${stats.activeProducts ?? 0} active in catalog`,
+            icon: Package,
+            color: 'bg-orange-50 text-[#F26522]',
+        },
+        {
+            label: 'Total Projects',
+            value: stats.totalProjects ?? 0,
+            change: `${stats.activeProjects ?? 0} active on home`,
+            icon: FolderKanban,
+            color: 'bg-blue-50 text-[#0B2847]',
+        },
+        {
+            label: 'Quote Requests',
+            value: stats.totalQuotes ?? 0,
+            change: `${stats.pendingQuotes ?? 0} pending review`,
+            icon: MessageSquareQuote,
+            color: 'bg-emerald-50 text-emerald-600',
+        },
+        {
+            label: 'Total Clients',
+            value: stats.totalClients ?? 0,
+            change: `${stats.activeClients ?? 0} active clients`,
+            icon: Handshake,
+            color: 'bg-purple-50 text-purple-600',
+        },
+    ];
     return (
         <AdminLayout title="Dashboard">
             <Head title="Dashboard - Betelco Admin" />
@@ -107,10 +100,12 @@ export default function Dashboard() {
                                     {recentQuotes.map((item) => (
                                         <tr key={item.id} className="hover:bg-slate-50">
                                             <td className="px-6 py-3.5 font-semibold text-[#0B2847]">
-                                                {item.name}
+                                                {item.company || item.name}
                                             </td>
-                                            <td className="px-6 py-3.5 text-slate-600">{item.product}</td>
-                                            <td className="px-6 py-3.5 text-slate-500 text-xs">{item.date}</td>
+                                            <td className="px-6 py-3.5 text-slate-600">{item.product_type}</td>
+                                            <td className="px-6 py-3.5 text-slate-500 text-xs">
+                                                {item.created_at ? new Date(item.created_at).toLocaleDateString() : ''}
+                                            </td>
                                             <td className="px-6 py-3.5">
                                                 <span
                                                     className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${

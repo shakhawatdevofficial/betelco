@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
 
 export default function TopNav() {
+    const { brochureUrl } = usePage().props;
     const [lang, setLang] = useState('EN');
     const [langOpen, setLangOpen] = useState(false);
 
@@ -36,9 +37,15 @@ export default function TopNav() {
 
                     {/* Right: Quick Links & Language Switcher */}
                     <div className="flex items-center gap-3 text-slate-200">
-                        <Link href="/resources" className="hover:text-white transition-colors">
-                            Brochure
-                        </Link>
+                        {brochureUrl ? (
+                            <a href={brochureUrl} target="_blank" rel="noopener noreferrer" download className="hover:text-white transition-colors">
+                                Brochure
+                            </a>
+                        ) : (
+                            <Link href="/resources" className="hover:text-white transition-colors">
+                                Brochure
+                            </Link>
+                        )}
                         <span className="text-white/30">|</span>
                         <Link href="/careers" className="hover:text-white transition-colors">
                             Careers
