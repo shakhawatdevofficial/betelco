@@ -2,6 +2,12 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AdminNotification;
+use App\Models\ContactSetting;
+use App\Models\NavItem;
+use App\Models\ProductCategory;
+use App\Models\SiteSetting;
+use App\Models\SocialLink;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,6 +46,21 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'navItems' => fn () => NavItem::whereNull('parent_id')
+                ->where('is_active', true)
+                ->with('children')
+                ->orderBy('sort_order')
+                ->get(),
+            'contact' => fn () => ContactSetting::first(),
+            'productCategories' => fn () => ProductCategory::orderBy('sort_order')->get(['id', 'name', 'slug']),
+            'siteSettings' => fn () => SiteSetting::first(),
+            'socialLinks' => fn () => SocialLink::where('is_active', true)->orderBy('sort_order')->get(),
+            'notifications' => fn () => $request->user()
+                ? [
+                    'unreadCount' => AdminNotification::where('is_read', false)->count(),
+                    'recent' => AdminNotification::latest()->take(6)->get(),
+                ]
+                : null,
         ];
     }
 }

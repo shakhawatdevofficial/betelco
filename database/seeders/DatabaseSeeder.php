@@ -23,6 +23,13 @@ class DatabaseSeeder extends Seeder
             HomeContentSeeder::class,
             ContactSettingSeeder::class,
             ProductCategorySeeder::class,
+            NavItemSeeder::class,
+            CareerSeeder::class,
+            FounderMessageSeeder::class,
+            PhotoGallerySeeder::class,
+            GalleryCategorySeeder::class,
+            PageSeeder::class,
+            SiteSettingSeeder::class,
         ]);
     }
 }

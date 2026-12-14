@@ -19,4 +19,9 @@ class ProductCategory extends Model
             'sort_order' => 'integer',
         ];
     }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'product_category_id');
+    }
 }

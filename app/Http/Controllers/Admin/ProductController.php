@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ProductRequest;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -16,7 +17,8 @@ class ProductController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Products/Index', [
-            'products' => Product::orderBy('sort_order')->latest()->get(),
+            'products' => Product::with('category')->orderBy('sort_order')->latest()->get(),
+            'categories' => ProductCategory::orderBy('sort_order')->get(['id', 'name']),
             'status' => session('status'),
         ]);
     }

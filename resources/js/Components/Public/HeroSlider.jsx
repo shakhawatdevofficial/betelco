@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
+import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
 
 export default function HeroSlider({ slides = [] }) {
+    const { props } = usePage();
+    const socials = props?.socialLinks || [];
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
 
@@ -20,7 +23,7 @@ export default function HeroSlider({ slides = [] }) {
 
     return (
         <section
-            className="relative w-full h-[380px] sm:h-[420px] lg:h-[460px] overflow-hidden bg-[#0B2847]"
+            className="relative w-full h-[500px] sm:h-[560px] lg:h-[600px] overflow-hidden bg-[#0B2847]"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
         >
@@ -41,84 +44,67 @@ export default function HeroSlider({ slides = [] }) {
                             alt={slide.title}
                             className="w-full h-full object-cover object-center"
                         />
-                        {/* Subtle dark gradient on mobile so text is always readable */}
-                        <div className="absolute inset-0 bg-[#0B2847]/70 lg:bg-transparent" />
+                        <div className="absolute inset-0 bg-black/25" />
                     </div>
                 );
             })}
 
-            {/* Left Angled Navy Overlay + Orange Accent Stripe (HTML/CSS) */}
-            <div className="hidden lg:block absolute inset-y-0 left-0 w-[56%] z-20 pointer-events-none">
-                {/* Orange diagonal accent strip behind the navy polygon */}
-                <div
-                    className="absolute inset-0 bg-gradient-to-tr from-[#0B2847] via-[#F26522]/80 to-[#F26522]"
-                    style={{ clipPath: 'polygon(0 0, 96% 0, 82% 100%, 0 100%)' }}
-                />
-                {/* Main Navy Blue angled panel */}
-                <div
-                    className="absolute inset-0 bg-gradient-to-br from-[#071D36] via-[#0B2847] to-[#0E3156]"
-                    style={{ clipPath: 'polygon(0 0, 91% 0, 79% 100%, 0 100%)' }}
-                />
+            {/* Right Half Full-Height Dark Overlay */}
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-1/2 bg-black/65 z-10 pointer-events-none" />
+
+            {/* Center Vertical "WELCOME TO BETELCO" Box */}
+            <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-40 h-60 border-2 border-white/80 bg-white/15 backdrop-blur-[1px] items-center justify-center pointer-events-none">
+                <span className="-rotate-90 whitespace-nowrap text-[11px] font-semibold tracking-[0.35em] uppercase text-slate-900/90">
+                    WELCOME TO BETELCO
+                </span>
             </div>
 
-            {/* Slide Content */}
-            <div className="relative z-30 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex items-center">
-                <div className="relative w-full max-w-xl h-full text-white">
+            {/* Floating Phone Pill Flush Right */}
+            <a
+                href="tel:+8801742443344"
+                className="hidden sm:inline-flex items-center gap-2 absolute top-24 right-0 z-30 bg-[#F26522]/85 hover:bg-[#F26522] text-white text-xs font-semibold px-5 py-2 shadow-md transition-colors"
+            >
+                <Phone className="w-3.5 h-3.5" />
+                <span>+88 01742443344</span>
+            </a>
+
+            {/* Right Half Content */}
+            <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-end">
+                <div className="w-full lg:w-1/2 lg:pl-12 bg-black/60 lg:bg-transparent p-6 lg:p-0 rounded-lg text-white">
                     {slides.map((slide, index) => {
                         const isActive = index === current;
                         return (
                             <div
                                 key={slide.id ?? index}
-                                className={`absolute inset-0 flex flex-col justify-center transition-all duration-700 ease-in-out ${
-                                    isActive
-                                        ? 'opacity-100 translate-x-0'
-                                        : 'opacity-0 -translate-x-12 pointer-events-none'
+                                className={`transition-all duration-700 ${
+                                    isActive ? 'block opacity-100' : 'hidden opacity-0'
                                 }`}
                             >
-                                <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-slate-200 mb-2">
-                                    {slide.eyebrow}
+                                <p className="text-xl sm:text-2xl lg:text-3xl font-light text-white mb-1">
+                                    {slide.eyebrow || 'Electrical Power'}
                                 </p>
-
-                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-3">
+                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide mb-4">
                                     {slide.title}{' '}
-                                    <span className="text-[#F26522] block sm:inline">
-                                        {slide.highlight}
-                                    </span>{' '}
-                                    <span className="block">{slide.subtitle}</span>
+                                    {slide.highlight && (
+                                        <span className="text-white">{slide.highlight}</span>
+                                    )}
                                 </h1>
-
-                                <p className="text-sm text-slate-200 leading-relaxed mb-5 max-w-lg">
+                                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-6 max-w-lg">
                                     {slide.description}
                                 </p>
-
-                                <div className="flex flex-wrap items-center gap-4">
-                                    <Link
-                                        href={slide.primary_cta_url || '/products'}
-                                        className="inline-flex items-center gap-2 bg-[#F26522] hover:bg-[#d95417] text-white text-sm font-semibold px-6 py-3 rounded-lg shadow-md transition-colors"
-                                    >
-                                        <span>{slide.primary_cta_text || 'Our Products'}</span>
-                                        <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path
-                                                fillRule="evenodd"
-                                                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                                                clipRule="evenodd"
-                                            />
-                                        </svg>
-                                    </Link>
-
-                                    <Link
-                                        href={slide.secondary_cta_url || '/quote'}
-                                        className="inline-flex items-center gap-2 border border-white/60 hover:border-white hover:bg-white/10 text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                                    >
-                                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                            />
-                                        </svg>
-                                        <span>{slide.secondary_cta_text || 'Get a Quote'}</span>
-                                    </Link>
+                                <div className="flex items-center gap-2">
+                                    {socials.map((s) => (
+                                        <a
+                                            key={s.id ?? s.icon}
+                                            href={s.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            title={s.name}
+                                            className="w-8 h-8 bg-[#F26522]/45 hover:bg-[#F26522] text-white text-sm flex items-center justify-center cursor-pointer transition-colors"
+                                        >
+                                            <i className={s.icon} />
+                                        </a>
+                                    ))}
                                 </div>
                             </div>
                         );
@@ -126,48 +112,33 @@ export default function HeroSlider({ slides = [] }) {
                 </div>
             </div>
 
-            {/* Left Arrow */}
+            {/* Bottom Attitude Typography */}
+            <div className="absolute bottom-2 inset-x-0 z-30 px-4 sm:px-8 pointer-events-none">
+                <p className="text-xl sm:text-3xl lg:text-4xl tracking-wide text-white/90 font-light truncate text-center lg:text-left">
+                    we believe in the <span className="font-extrabold text-white">CAN DO</span>{' '}
+                    <span className="text-white/40 font-light">ATTITUDE</span>
+                </p>
+            </div>
+
+            {/* Arrows */}
             {slides.length > 1 && (
                 <>
                     <button
                         type="button"
                         onClick={prevSlide}
                         aria-label="Previous Slide"
-                        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/60 bg-black/25 hover:bg-[#F26522] hover:border-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/40 hover:bg-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
                     >
-                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
+                        <ChevronLeft className="w-5 h-5" />
                     </button>
-
-                    {/* Right Arrow */}
                     <button
                         type="button"
                         onClick={nextSlide}
                         aria-label="Next Slide"
-                        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/60 bg-black/25 hover:bg-[#F26522] hover:border-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/40 hover:bg-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
                     >
-                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
+                        <ChevronRight className="w-5 h-5" />
                     </button>
-
-                    {/* Pagination Dots */}
-                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-                        {slides.map((_, index) => (
-                            <button
-                                key={index}
-                                type="button"
-                                onClick={() => setCurrent(index)}
-                                aria-label={`Go to slide ${index + 1}`}
-                                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                                    index === current
-                                        ? 'w-7 bg-[#F26522]'
-                                        : 'w-2.5 bg-white/70 hover:bg-white'
-                                }`}
-                            />
-                        ))}
-                    </div>
                 </>
             )}
         </section>

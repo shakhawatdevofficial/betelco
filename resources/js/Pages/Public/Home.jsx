@@ -1,48 +1,35 @@
 import { Head } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
 import HeroSlider from '../../Components/Public/HeroSlider';
-import TrustBadges from '../../Components/Public/TrustBadges';
 import AboutSection from '../../Components/Public/AboutSection';
-import ProductSection from '../../Components/Public/ProductSection';
-import IndustrySolutions from '../../Components/Public/IndustrySolutions';
-import ManufacturingProcess from '../../Components/Public/ManufacturingProcess';
-import ProjectSection from '../../Components/Public/ProjectSection';
+import FounderMessage from '../../Components/Public/FounderMessage';
+import WhatWeHave from '../../Components/Public/WhatWeHave';
+import VideoGallery from '../../Components/Public/VideoGallery';
 import WhyChooseUs from '../../Components/Public/WhyChooseUs';
+import ProjectSection from '../../Components/Public/ProjectSection';
 import ClienteleSection from '../../Components/Public/ClienteleSection';
-import NewsSection from '../../Components/Public/NewsSection';
-import DownloadResources from '../../Components/Public/DownloadResources';
-import ContactSection from '../../Components/Public/ContactSection';
 
 export default function Home({
     siteName,
     slides,
-    trustBadges,
     about,
-    products,
-    solutions,
-    manufacturingSteps,
+    founderMessage,
+    categories,
     projects,
     whyChooseUs,
     clients,
-    news,
-    resources,
-    contact,
 }) {
     return (
-        <PublicLayout>
-            <Head title={`${siteName} - Transformer Manufacturer`} />
+        <PublicLayout transparentHeader>
+            <Head title={`${siteName} - Electrical Power Products & Services`} />
             <HeroSlider slides={slides} />
-            <TrustBadges badges={trustBadges} />
             <AboutSection about={about} />
-            <ProductSection products={products} />
-            <IndustrySolutions solutions={solutions} />
-            <ManufacturingProcess steps={manufacturingSteps} />
-            <ProjectSection projects={projects} />
+            <FounderMessage founder={founderMessage} />
+            <WhatWeHave categories={categories} />
+            <VideoGallery />
             <WhyChooseUs items={whyChooseUs} />
+            <ProjectSection projects={projects} />
             <ClienteleSection clients={clients} />
-            <NewsSection news={news} />
-            <DownloadResources resources={resources} />
-            <ContactSection contact={contact} />
         </PublicLayout>
     );
 }

@@ -2,13 +2,15 @@ import { Head, useForm } from '@inertiajs/react';
 import { Send, CheckCircle2 } from 'lucide-react';
 import PublicLayout from '../../Layouts/PublicLayout';
 
-export default function Quote({ products = [], status }) {
+export default function Quote({ categories = [], selectedProduct = '', status }) {
+    const firstProduct = categories.find((c) => c.products?.length)?.products[0]?.name || 'Custom Transformer Solution';
+
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         phone: '',
         email: '',
         company_name: '',
-        product_type: products[0] || 'Distribution Transformer',
+        product_type: selectedProduct || firstProduct,
         capacity: '',
         quantity: '1',
         location: '',
@@ -111,9 +113,17 @@ export default function Quote({ products = [], status }) {
                                             onChange={(e) => setData('product_type', e.target.value)}
                                             className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#F26522]"
                                         >
-                                            {products.map((name) => (
-                                                <option key={name} value={name}>{name}</option>
-                                            ))}
+                                            {categories.map((cat) =>
+                                                cat.products?.length > 0 ? (
+                                                    <optgroup key={cat.id} label={cat.name}>
+                                                        {cat.products.map((p) => (
+                                                            <option key={p.id} value={p.name}>
+                                                                {p.name}
+                                                            </option>
+                                                        ))}
+                                                    </optgroup>
+                                                ) : null
+                                            )}
                                             <option value="Custom Transformer Solution">Custom Transformer Solution</option>
                                         </select>
                                     </div>

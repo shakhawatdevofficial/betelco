@@ -1,132 +1,99 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from '@inertiajs/react';
+import { FileText, Zap, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
 export default function ProjectSection({ projects = [] }) {
-    const [index, setIndex] = useState(0);
-    const [paused, setPaused] = useState(false);
-    const [cardWidth, setCardWidth] = useState(0);
-    const cardRef = useRef(null);
-
-    const items = projects.length ? [...projects, ...projects] : [];
-
-    useEffect(() => {
-        const updateWidth = () => {
-            if (cardRef.current) {
-                setCardWidth(cardRef.current.offsetWidth);
-            }
-        };
-        updateWidth();
-        window.addEventListener('resize', updateWidth);
-        return () => window.removeEventListener('resize', updateWidth);
-    }, []);
-
-    useEffect(() => {
-        if (paused || projects.length <= 1) return;
-        const timer = setInterval(() => {
-            setIndex((prev) => (prev + 1) % projects.length);
-        }, 3500);
-        return () => clearInterval(timer);
-    }, [paused, projects.length]);
+    const scrollRef = useRef(null);
 
     if (!projects.length) return null;
 
-    const prevSlide = () => setIndex((prev) => (prev - 1 + projects.length) % projects.length);
-    const nextSlide = () => setIndex((prev) => (prev + 1) % projects.length);
+    const scroll = (dir) => {
+        if (!scrollRef.current) return;
+        const amount = scrollRef.current.offsetWidth / 5;
+        scrollRef.current.scrollBy({
+            left: dir === 'left' ? -amount : amount,
+            behavior: 'smooth',
+        });
+    };
 
     return (
-        <section
-            className="py-16 bg-white overflow-hidden"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-        >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header */}
-                <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-                    <div>
-                        <div className="flex items-center gap-2 mb-1.5">
-                            <span className="text-[#F26522] font-extrabold text-lg leading-none">/</span>
-                            <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide uppercase text-[#0B2847]">
-                                OUR PROJECTS
-                            </h2>
-                        </div>
-                        <p className="text-slate-600 text-sm sm:text-base">
-                            Trusted by leading organizations across various sectors.
-                        </p>
-                    </div>
-
-                    <Link
-                        href="/projects"
-                        className="inline-flex items-center gap-2 border border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
-                    >
-                        <span>View All Projects</span>
-                        <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                            <path
-                                fillRule="evenodd"
-                                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                                clipRule="evenodd"
-                            />
-                        </svg>
-                    </Link>
+        <section className="pt-16 bg-white">
+            {/* Centered Header */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-slate-600 mb-3">
+                    OUR PROJECTS
+                </h2>
+                <div className="flex items-center justify-center gap-3 mb-5">
+                    <span className="h-px w-12 bg-slate-300" />
+                    <span className="w-6 h-6 rounded bg-[#F26522] text-white flex items-center justify-center">
+                        <Zap className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="h-px w-12 bg-slate-300" />
                 </div>
 
-                {/* Slider */}
-                <div className="relative">
-                    <button
-                        type="button"
-                        onClick={prevSlide}
-                        aria-label="Previous Projects"
-                        className="flex absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 text-[#F26522] hover:bg-[#F26522] hover:text-white items-center justify-center transition-colors cursor-pointer"
-                    >
-                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
+                <Link
+                    href="/resources"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B2847] hover:text-[#F26522] transition-colors"
+                >
+                    <FileText className="w-5 h-5 text-red-600" />
+                    <span>Download Brochure</span>
+                </Link>
+            </div>
 
-                    <div className="overflow-hidden">
-                        <div
-                            className="flex transition-transform duration-700 ease-in-out"
-                            style={{ transform: `translateX(-${index * cardWidth}px)` }}
+            {/* Full-Width Edge-to-Edge 5-Column Strip */}
+            <div className="relative">
+                <button
+                    type="button"
+                    onClick={() => scroll('left')}
+                    aria-label="Previous Projects"
+                    className="absolute left-0 top-24 z-20 w-8 h-10 bg-black/50 hover:bg-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                    <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div
+                    ref={scrollRef}
+                    className="grid grid-flow-col auto-cols-[100%] sm:auto-cols-[50%] md:auto-cols-[33.333%] lg:auto-cols-[20%] overflow-x-auto scroll-smooth no-scrollbar"
+                >
+                    {projects.map((project) => (
+                        <Link
+                            key={project.id}
+                            href={`/projects/${project.slug}`}
+                            className="group block"
                         >
-                            {items.map((project, idx) => (
-                                <div
-                                    key={`${project.id}-${idx}`}
-                                    ref={idx === 0 ? cardRef : null}
-                                    className="w-full sm:w-1/2 lg:w-1/4 shrink-0 px-2.5"
-                                >
-                                    <Link
-                                        href={`/projects/${project.slug}`}
-                                        className="group block rounded-xl overflow-hidden border border-slate-100 bg-slate-50 shadow-sm hover:shadow-md transition-all duration-300"
-                                    >
-                                        <div className="h-44 overflow-hidden">
-                                            <img
-                                                src={project.image}
-                                                alt={project.title}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                            />
-                                        </div>
-                                        <div className="p-4">
-                                            <h3 className="text-sm font-bold text-[#0B2847] group-hover:text-[#F26522] transition-colors">
-                                                {project.title}
-                                            </h3>
-                                            <p className="text-xs text-slate-500 mt-0.5">{project.location}</p>
-                                        </div>
-                                    </Link>
+                            {/* Top Image */}
+                            <div className="relative h-52 sm:h-56 overflow-hidden bg-slate-200">
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <Search className="w-7 h-7 text-white" />
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                            </div>
 
-                    <button
-                        type="button"
-                        onClick={nextSlide}
-                        aria-label="Next Projects"
-                        className="flex absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 text-[#F26522] hover:bg-[#F26522] hover:text-white items-center justify-center transition-colors cursor-pointer"
-                    >
-                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                            {/* Bottom Gold Strip */}
+                            <div className="bg-[#E5B332] text-slate-900 px-5 py-6 min-h-[120px]">
+                                <h3 className="text-sm font-extrabold leading-snug mb-2">
+                                    Project: {project.title}
+                                </h3>
+                                <p className="text-xs font-medium text-slate-900">
+                                    Location: {project.location}
+                                </p>
+                            </div>
+                        </Link>
+                    ))}
                 </div>
+
+                <button
+                    type="button"
+                    onClick={() => scroll('right')}
+                    aria-label="Next Projects"
+                    className="absolute right-0 top-24 z-20 w-8 h-10 bg-black/50 hover:bg-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                    <ChevronRight className="w-5 h-5" />
+                </button>
             </div>
         </section>
     );

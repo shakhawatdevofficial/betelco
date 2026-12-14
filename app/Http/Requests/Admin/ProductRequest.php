@@ -18,8 +18,9 @@ class ProductRequest extends FormRequest
             : ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'];
 
         return [
+            'product_category_id' => ['required', 'exists:product_categories,id'],
             'name' => ['required', 'string', 'max:255'],
-            'short_description' => ['nullable', 'string', 'max:1000'],
+            'short_description' => ['nullable', 'string'],
             'image' => $imageRule,
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['boolean'],

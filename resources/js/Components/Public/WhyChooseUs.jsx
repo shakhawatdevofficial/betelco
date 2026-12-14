@@ -1,41 +1,57 @@
-import { Check } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import {
+    Zap,
+    Wrench,
+    ToggleRight,
+    Droplets,
+    ClipboardCheck,
+    BatteryCharging,
+    PenTool,
+    Settings,
+} from 'lucide-react';
+
+const icons = [Zap, Wrench, ToggleRight, Droplets, ClipboardCheck, BatteryCharging, PenTool, Settings];
 
 export default function WhyChooseUs({ items = [] }) {
     if (!items.length) return null;
 
     return (
-        <section className="relative py-16 bg-slate-50 overflow-hidden">
-            <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[45%] pointer-events-none">
-                <img
-                    src="/images/banner/Industrial Transformer at Betelco Factory.png"
-                    alt=""
-                    className="w-full h-full object-cover object-center opacity-40 grayscale"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/50 to-transparent" />
-            </div>
-
-            <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-xl">
-                    <div className="flex items-center gap-2 mb-6">
-                        <span className="text-[#F26522] font-extrabold text-xl leading-none">/</span>
-                        <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide uppercase text-[#0B2847]">
-                            WHY CHOOSE BETELCO
-                        </h2>
-                    </div>
-
-                    <ul className="space-y-4">
-                        {items.map((item) => (
-                            <li key={item.id ?? item.title} className="flex items-center gap-3.5">
-                                <span className="w-7 h-7 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center shrink-0">
-                                    <Check className="w-4 h-4 text-[#F26522]" strokeWidth={3} />
-                                </span>
-                                <span className="text-base sm:text-lg font-semibold text-[#0B2847]">
-                                    {item.title}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
+        <section className="py-16 bg-white">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide uppercase text-[#0B2847] mb-3">
+                    WHY CHOOSE US
+                </h2>
+                <div className="flex items-center justify-center gap-3 mb-10">
+                    <span className="h-px w-12 bg-slate-200" />
+                    <span className="w-6 h-6 rounded bg-[#F26522] text-white flex items-center justify-center">
+                        <Zap className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="h-px w-12 bg-slate-200" />
                 </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 mb-10">
+                    {items.map((item, idx) => {
+                        const Icon = icons[idx % icons.length];
+                        return (
+                            <div
+                                key={item.id ?? idx}
+                                className="aspect-square rounded-2xl bg-[#FCEE21] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-4 flex flex-col items-center justify-center text-center"
+                            >
+                                <Icon className="w-10 h-10 text-slate-900 mb-3" strokeWidth={1.8} />
+                                <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-slate-900 leading-snug">
+                                    {item.title}
+                                </p>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <Link
+                    href="/services"
+                    className="inline-block bg-[#F26522] hover:bg-[#d95417] text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded shadow-xs transition-colors"
+                >
+                    EXPLORE MORE
+                </Link>
             </div>
         </section>
     );

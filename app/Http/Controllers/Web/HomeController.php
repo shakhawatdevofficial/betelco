@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutSection;
 use App\Models\Client;
 use App\Models\ContactSetting;
+use App\Models\FounderMessage;
 use App\Models\ManufacturingStep;
 use App\Models\News;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Project;
 use App\Models\Resource;
 use App\Models\Slider;
@@ -27,6 +29,8 @@ class HomeController extends Controller
             'slides' => Slider::where('is_active', true)->orderBy('sort_order')->get(),
             'trustBadges' => TrustBadge::where('is_active', true)->orderBy('sort_order')->get(),
             'about' => AboutSection::first(),
+            'founderMessage' => FounderMessage::first(),
+            'categories' => ProductCategory::orderBy('sort_order')->get(),
             'products' => Product::where('is_active', true)->orderBy('sort_order')->get(),
             'solutions' => Solution::where('is_active', true)->orderBy('sort_order')->get(),
             'manufacturingSteps' => ManufacturingStep::where('is_active', true)->orderBy('sort_order')->get(),

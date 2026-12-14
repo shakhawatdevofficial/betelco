@@ -3,8 +3,9 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Plus, Pencil, Trash2, X, Upload, CheckCircle2, XCircle } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
+import RichTextEditor from '../../../Components/Admin/RichTextEditor';
 
-export default function Index({ products = [], status }) {
+export default function Index({ products = [], categories = [], status }) {
     const [modalOpen, setModalOpen] = useState(false);
     const [editing, setEditing] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -12,6 +13,7 @@ export default function Index({ products = [], status }) {
     const [deleting, setDeleting] = useState(false);
 
     const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
+        product_category_id: categories[0]?.id || '',
         name: '',
         short_description: '',
         image: null,
@@ -22,6 +24,7 @@ export default function Index({ products = [], status }) {
     const openCreate = () => {
         setEditing(null);
         reset();
+        setData('product_category_id', categories[0]?.id || '');
         clearErrors();
         setPreview(null);
         setModalOpen(true);
@@ -31,6 +34,7 @@ export default function Index({ products = [], status }) {
         setEditing(item);
         clearErrors();
         setData({
+            product_category_id: item.product_category_id || categories[0]?.id || '',
             name: item.name || '',
             short_description: item.short_description || '',
             image: null,
@@ -94,6 +98,7 @@ export default function Index({ products = [], status }) {
                             <tr>
                                 <th className="px-5 py-3.5 font-semibold">Image</th>
                                 <th className="px-5 py-3.5 font-semibold">Name</th>
+                                <th className="px-5 py-3.5 font-semibold">Category</th>
                                 <th className="px-5 py-3.5 font-semibold">Order</th>
                                 <th className="px-5 py-3.5 font-semibold">Status</th>
                                 <th className="px-5 py-3.5 font-semibold text-right">Actions</th>
@@ -105,7 +110,20 @@ export default function Index({ products = [], status }) {
                                     <td className="px-5 py-3">
                                         <img src={item.image} alt={item.name} className="w-20 h-12 object-cover rounded-lg border border-slate-200" />
                                     </td>
-                                    <td className="px-5 py-3 font-bold text-[#0B2847]">{item.name}</td>
+                                    <td className="px-5 py-3">
+                                        <p className="font-bold text-[#0B2847]">{item.name}</p>
+                                    </td>
+                                    <td className="px-5 py-3">
+                                        {item.category ? (
+                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-50 text-[#F26522] border border-orange-200/60">
+                                                {item.category.name}
+                                            </span>
+                                        ) : (
+                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">
+                                                Uncategorized
+                                            </span>
+                                        )}
+                                    </td>
                                     <td className="px-5 py-3 text-slate-600">{item.sort_order}</td>
                                     <td className="px-5 py-3">
                                         {item.is_active ? (
@@ -134,8 +152,8 @@ export default function Index({ products = [], status }) {
             </div>
 
             {modalOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
+                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
                         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                             <h3 className="text-base font-bold text-[#0B2847]">{editing ? 'Edit Product' : 'Add Product'}</h3>
                             <button type="button" onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer"><X className="w-5 h-5" /></button>
@@ -151,14 +169,38 @@ export default function Index({ products = [], status }) {
                                 </label>
                                 {errors.image && <p className="text-xs text-red-600 mt-1">{errors.image}</p>}
                             </div>
-                            <div>
-                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Product Name *</label>
-                                <input type="text" value={data.name} onChange={(e) => setData('name', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
-                                {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-bold text-[#0B2847] mb-1">Category *</label>
+                                    <select
+                                        value={data.product_category_id}
+                                        onChange={(e) => setData('product_category_id', e.target.value)}
+                                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                                        required
+                                    >
+                                        <option value="">Select Category</option>
+                                        {categories.map((cat) => (
+                                            <option key={cat.id} value={cat.id}>
+                                                {cat.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {errors.product_category_id && (
+                                        <p className="text-xs text-red-600 mt-1">{errors.product_category_id}</p>
+                                    )}
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-bold text-[#0B2847] mb-1">Product Name *</label>
+                                    <input type="text" value={data.name} onChange={(e) => setData('name', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+                                    {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
+                                </div>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Short Description</label>
-                                <textarea rows={2} value={data.short_description} onChange={(e) => setData('short_description', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                                <label className="block text-xs font-bold text-[#0B2847] mb-1.5">Description</label>
+                                <RichTextEditor
+                                    value={data.short_description}
+                                    onChange={(html) => setData('short_description', html)}
+                                />
                             </div>
                             <div className="flex items-center justify-between pt-2">
                                 <div className="flex items-center gap-4">

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useForm, usePage } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, router, useForm, usePage } from '@inertiajs/react';
 import {
     LayoutDashboard,
     Images,
@@ -26,6 +26,7 @@ import {
     Factory,
     CheckSquare,
     FolderTree,
+    Briefcase,
 } from 'lucide-react';
 
 const navGroups = [
@@ -39,14 +40,19 @@ const navGroups = [
             { label: 'Hero Sliders', href: '/admin/sliders', icon: Images },
             { label: 'Trust Badges', href: '/admin/trust-badges', icon: ShieldCheck },
             { label: 'About Section', href: '/admin/about', icon: Info },
+            { label: "Founder's Message", href: '/admin/founder-message', icon: User },
             { label: 'Product Categories', href: '/admin/categories', icon: FolderTree },
             { label: 'Products', href: '/admin/products', icon: Package },
+            { label: 'Services', href: '/admin/services', icon: Layers },
             { label: 'Solutions', href: '/admin/solutions', icon: Layers },
             { label: 'Manufacturing', href: '/admin/manufacturing-process', icon: Factory },
             { label: 'Projects', href: '/admin/projects', icon: FolderKanban },
+            { label: 'Photo Gallery', href: '/admin/photo-gallery', icon: Images },
             { label: 'Why Choose Us', href: '/admin/why-choose-us', icon: CheckSquare },
             { label: 'News & Updates', href: '/admin/news', icon: Newspaper },
             { label: 'Resources (PDF)', href: '/admin/resources', icon: FileText },
+            { label: 'Careers', href: '/admin/careers', icon: Briefcase },
+            { label: 'Pages', href: '/admin/pages', icon: FileText },
             { label: 'Clients', href: '/admin/clients', icon: Handshake },
         ],
     },
@@ -60,7 +66,10 @@ const navGroups = [
     {
         title: 'System',
         items: [
+            { label: 'Navbar Menu', href: '/admin/nav-items', icon: Menu },
+            { label: 'Social Media', href: '/admin/social-links', icon: Handshake },
             { label: 'Contact Info', href: '/admin/contact-settings', icon: Mail },
+            { label: 'Email Settings', href: '/admin/email-settings', icon: Mail },
             { label: 'Site Settings', href: '/admin/settings', icon: Settings },
         ],
     },
@@ -69,9 +78,18 @@ const navGroups = [
 export default function AdminLayout({ title = 'Dashboard', children }) {
     const { url, props } = usePage();
     const user = props?.auth?.user;
+    const notifications = props?.notifications || { unreadCount: 0, recent: [] };
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
+    const [notifOpen, setNotifOpen] = useState(false);
+    const navRef = useRef(null);
     const { post } = useForm();
+
+    useEffect(() => {
+        if (navRef.current) {
+            navRef.current.scrollTop = Number(sessionStorage.getItem('admin_sidebar_scroll') || 0);
+        }
+    }, [url]);
 
     const handleLogout = (e) => {
         e.preventDefault();
@@ -79,7 +97,7 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
     };
 
     return (
-        <div className="min-h-screen flex bg-slate-100 text-slate-900">
+        <div className="h-screen overflow-hidden flex bg-slate-100 text-slate-900">
             {/* Mobile Backdrop */}
             {sidebarOpen && (
                 <div
@@ -107,7 +125,15 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
                     </button>
                 </div>
 
-                <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+                <nav
+                    ref={navRef}
+                    onScroll={() => {
+                        if (navRef.current) {
+                            sessionStorage.setItem('admin_sidebar_scroll', String(navRef.current.scrollTop));
+                        }
+                    }}
+                    className="flex-1 overflow-y-auto px-3 py-4 space-y-6"
+                >
                     {navGroups.map((group) => (
                         <div key={group.title}>
                             <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
@@ -160,7 +186,7 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
             </aside>
 
             {/* Main Area */}
-            <div className="flex-1 flex flex-col min-w-0">
+            <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
                 {/* Topbar */}
                 <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
                     <div className="flex items-center gap-3">
@@ -186,13 +212,75 @@ export default function AdminLayout({ title = 'Dashboard', children }) {
                         </div>
 
                         {/* Notifications */}
-                        <button
-                            type="button"
-                            className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
-                        >
-                            <Bell className="w-5 h-5" />
-                            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F26522]" />
-                        </button>
+                        <div className="relative">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setNotifOpen(!notifOpen);
+                                    setProfileOpen(false);
+                                }}
+                                className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                            >
+                                <Bell className="w-5 h-5" />
+                                {notifications.unreadCount > 0 && (
+                                    <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F26522] text-white text-[10px] font-bold flex items-center justify-center">
+                                        {notifications.unreadCount}
+                                    </span>
+                                )}
+                            </button>
+
+                            {notifOpen && (
+                                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden z-50">
+                                    <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                                        <span className="text-xs font-bold text-[#0B2847]">
+                                            Notifications ({notifications.unreadCount})
+                                        </span>
+                                        {notifications.unreadCount > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => router.post('/admin/notifications/mark-all-read', {}, { preserveScroll: true })}
+                                                className="text-[11px] font-semibold text-[#F26522] hover:underline cursor-pointer"
+                                            >
+                                                Mark all read
+                                            </button>
+                                        )}
+                                    </div>
+                                    <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                                        {notifications.recent.map((n) => (
+                                            <button
+                                                key={n.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    setNotifOpen(false);
+                                                    router.post(`/admin/notifications/${n.id}/read`);
+                                                }}
+                                                className={`w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors cursor-pointer ${
+                                                    !n.is_read ? 'bg-orange-50/40' : ''
+                                                }`}
+                                            >
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <p className="text-xs font-bold text-[#0B2847]">{n.title}</p>
+                                                    {!n.is_read && <span className="w-2 h-2 rounded-full bg-[#F26522] shrink-0" />}
+                                                </div>
+                                                <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">{n.message}</p>
+                                            </button>
+                                        ))}
+                                        {!notifications.recent.length && (
+                                            <p className="px-4 py-6 text-center text-xs text-slate-500">
+                                                No notifications yet.
+                                            </p>
+                                        )}
+                                    </div>
+                                    <Link
+                                        href="/admin/notifications"
+                                        onClick={() => setNotifOpen(false)}
+                                        className="block text-center py-2.5 text-xs font-bold text-[#0B2847] hover:text-[#F26522] bg-slate-50 border-t border-slate-100"
+                                    >
+                                        View All Notifications
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
 
                         {/* Profile Dropdown */}
                         <div className="relative">

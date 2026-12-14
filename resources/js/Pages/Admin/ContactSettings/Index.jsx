@@ -68,25 +68,6 @@ export default function Index({ contact, status }) {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-xs font-bold text-[#0B2847] mb-1">WhatsApp URL</label>
-                            <input type="text" value={data.whatsapp_url} onChange={(e) => setData('whatsapp_url', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-[#0B2847] mb-1">Facebook URL</label>
-                            <input type="text" value={data.facebook_url} onChange={(e) => setData('facebook_url', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-[#0B2847] mb-1">LinkedIn URL</label>
-                            <input type="text" value={data.linkedin_url} onChange={(e) => setData('linkedin_url', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-                        </div>
-                        <div>
-                            <label className="block text-xs font-bold text-[#0B2847] mb-1">YouTube URL</label>
-                            <input type="text" value={data.youtube_url} onChange={(e) => setData('youtube_url', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-                        </div>
-                    </div>
-
                     <div className="pt-2">
                         <button type="submit" disabled={processing} className="inline-flex items-center gap-2 bg-[#F26522] hover:bg-[#d95417] text-white text-sm font-bold px-6 py-2.5 rounded-lg cursor-pointer">
                             <Save className="w-4 h-4" />
