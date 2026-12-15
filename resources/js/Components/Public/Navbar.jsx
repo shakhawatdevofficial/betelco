@@ -127,7 +127,7 @@ export default function Navbar({ transparent = false }) {
 
                 {/* Mobile Menu */}
                 {mobileOpen && (
-                    <div className="lg:hidden border-t border-slate-100 py-3 space-y-1">
+                    <div className="lg:hidden bg-white text-[#0B2847] rounded-xl shadow-xl border border-slate-100 p-3 mt-2 space-y-1 max-h-[calc(100vh-90px)] overflow-y-auto">
                         {navItems.map((item) => {
                             const isDropdownOpen = openMobileDropdown === item.label;
                             if (item.children?.length > 0) {
