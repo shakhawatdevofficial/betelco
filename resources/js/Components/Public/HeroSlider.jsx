@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function HeroSlider({ slides = [] }) {
     const { props } = usePage();
@@ -58,15 +58,6 @@ export default function HeroSlider({ slides = [] }) {
                     WELCOME TO BETELCO
                 </span>
             </div>
-
-            {/* Floating Phone Pill Flush Right */}
-            <a
-                href="tel:+8801742443344"
-                className="hidden sm:inline-flex items-center gap-2 absolute top-24 right-0 z-30 bg-[#F26522]/85 hover:bg-[#F26522] text-white text-xs font-semibold px-5 py-2 shadow-md transition-colors"
-            >
-                <Phone className="w-3.5 h-3.5" />
-                <span>+88 01742443344</span>
-            </a>
 
             {/* Right Half Content */}
             <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-end">
