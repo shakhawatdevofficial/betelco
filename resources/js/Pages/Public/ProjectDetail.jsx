@@ -5,7 +5,10 @@ import PublicLayout from '../../Layouts/PublicLayout';
 export default function ProjectDetail({ project }) {
     return (
         <PublicLayout>
-            <Head title={`${project.title} - Betelco`} />
+            <Head title={project.meta_title || `${project.title} - Betelco`}>
+                {project.meta_keywords && <meta name="keywords" content={project.meta_keywords} />}
+                {project.meta_description && <meta name="description" content={project.meta_description} />}
+            </Head>
 
             <div className="bg-[#0B2847] text-white py-12 text-center px-4">
                 <h1 className="text-3xl sm:text-4xl font-extrabold">{project.title}</h1>

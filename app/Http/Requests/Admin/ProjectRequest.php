@@ -26,6 +26,9 @@ class ProjectRequest extends FormRequest
             'image' => $imageRule,
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['boolean'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_keywords' => ['nullable', 'string', 'max:500'],
+            'meta_description' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Resource extends Model
 {
-    protected $fillable = ['title', 'file_path', 'sort_order', 'is_active'];
+    protected $fillable = ['title', 'file_path', 'section', 'sort_order', 'is_active'];
 
     protected function casts(): array
     {

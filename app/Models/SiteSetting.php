@@ -10,6 +10,7 @@ class SiteSetting extends Model
         'site_title',
         'logo',
         'favicon',
+        'brochure_pdf',
         'meta_title',
         'meta_description',
         'meta_keywords',

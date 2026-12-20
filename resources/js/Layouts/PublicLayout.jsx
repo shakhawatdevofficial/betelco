@@ -4,7 +4,7 @@ import Preloader from '../Components/Common/Preloader';
 
 export default function PublicLayout({ children, transparentHeader = false }) {
     return (
-        <div className="min-h-screen flex flex-col bg-white text-slate-900">
+        <div className="min-h-screen flex flex-col bg-white text-slate-900 overflow-x-hidden">
             <Preloader />
             <Navbar transparent={transparentHeader} />
             <main className="flex-1">{children}</main>

@@ -5,7 +5,10 @@ import PublicLayout from '../../Layouts/PublicLayout';
 export default function ProductDetail({ product }) {
     return (
         <PublicLayout>
-            <Head title={`${product.name} - Betelco`} />
+            <Head title={product.meta_title || `${product.name} - Betelco`}>
+                {product.meta_keywords && <meta name="keywords" content={product.meta_keywords} />}
+                {product.meta_description && <meta name="description" content={product.meta_description} />}
+            </Head>
 
             <section className="py-14 bg-white">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

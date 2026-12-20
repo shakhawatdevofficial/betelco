@@ -14,6 +14,9 @@ class Service extends Model
         'description',
         'sort_order',
         'is_active',
+        'meta_title',
+        'meta_keywords',
+        'meta_description',
     ];
 
     protected function casts(): array

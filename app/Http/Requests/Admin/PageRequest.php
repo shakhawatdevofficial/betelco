@@ -26,6 +26,9 @@ class PageRequest extends FormRequest
             ],
             'content' => ['nullable', 'string'],
             'is_active' => ['boolean'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_keywords' => ['nullable', 'string', 'max:500'],
+            'meta_description' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

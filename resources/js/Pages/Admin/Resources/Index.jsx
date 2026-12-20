@@ -10,12 +10,12 @@ export default function Index({ resources = [], status }) {
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
 
-    const { data, setData, post, processing, reset } = useForm({ title: '', file: null, sort_order: 0, is_active: true });
+    const { data, setData, post, processing, reset } = useForm({ title: '', section: 'projects', file: null, sort_order: 0, is_active: true });
 
-    const openCreate = () => { setEditing(null); reset(); setModalOpen(true); };
+    const openCreate = () => { setEditing(null); reset(); setData({ title: '', section: 'projects', file: null, sort_order: 0, is_active: true }); setModalOpen(true); };
     const openEdit = (item) => {
         setEditing(item);
-        setData({ title: item.title, file: null, sort_order: item.sort_order ?? 0, is_active: Boolean(item.is_active) });
+        setData({ title: item.title, section: item.section || 'projects', file: null, sort_order: item.sort_order ?? 0, is_active: Boolean(item.is_active) });
         setModalOpen(true);
     };
 
@@ -103,6 +103,17 @@ export default function Index({ resources = [], status }) {
                             <div>
                                 <label className="block text-xs font-bold text-[#0B2847] mb-1">Title *</label>
                                 <input type="text" value={data.title} onChange={(e) => setData('title', e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-[#0B2847] mb-1">Show In Section *</label>
+                                <select
+                                    value={data.section}
+                                    onChange={(e) => setData('section', e.target.value)}
+                                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                                >
+                                    <option value="projects">Our Projects Section (Download Brochure)</option>
+                                    <option value="general">General Resources</option>
+                                </select>
                             </div>
                             <div>
                                 <label className="block text-xs font-bold text-[#0B2847] mb-1.5">PDF File</label>

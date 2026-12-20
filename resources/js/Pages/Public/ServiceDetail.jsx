@@ -5,7 +5,10 @@ import PublicLayout from '../../Layouts/PublicLayout';
 export default function ServiceDetail({ service }) {
     return (
         <PublicLayout>
-            <Head title={`${service.name} - Betelco`} />
+            <Head title={service.meta_title || `${service.name} - Betelco`}>
+                {service.meta_keywords && <meta name="keywords" content={service.meta_keywords} />}
+                {service.meta_description && <meta name="description" content={service.meta_description} />}
+            </Head>
 
             <div className="bg-[#0B2847] text-white py-12 text-center px-4">
                 <h1 className="text-2xl sm:text-4xl font-extrabold">{service.name}</h1>

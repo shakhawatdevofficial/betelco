@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Handshake } from 'lucide-react';
 
 const defaultClients = [
@@ -22,6 +23,21 @@ const defaultClients = [
 ];
 
 export default function ClienteleSection({ clients = defaultClients, showHeader = true }) {
+    const pageSize = 12;
+    const slides = [];
+    for (let i = 0; i < clients.length; i += pageSize) {
+        slides.push(clients.slice(i, i + pageSize));
+    }
+    const [activeSlide, setActiveSlide] = useState(0);
+
+    useEffect(() => {
+        if (slides.length <= 1) return;
+        const timer = setInterval(() => {
+            setActiveSlide((prev) => (prev + 1) % slides.length);
+        }, 2000);
+        return () => clearInterval(timer);
+    }, [slides.length]);
+
     return (
         <section className="py-16 bg-white">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,31 +62,59 @@ export default function ClienteleSection({ clients = defaultClients, showHeader 
                     </div>
                 )}
 
-                {/* Logo Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 border-t border-l border-slate-200">
-                    {clients.map((client, idx) => (
-                        <div
-                            key={client.id ?? idx}
-                            className="h-20 bg-white hover:bg-slate-50 border-r border-b border-slate-200 flex items-center justify-center p-4 transition-colors"
-                        >
-                            {client.image ? (
-                                <img
-                                    src={client.image}
-                                    alt={client.name}
-                                    className="max-h-10 w-auto object-contain transition-all"
-                                />
-                            ) : (
-                                <span
-                                    className={`text-xs sm:text-sm font-extrabold tracking-wider uppercase text-center ${
-                                        client.color || 'text-[#0B2847]'
-                                    }`}
-                                >
-                                    {client.name}
-                                </span>
-                            )}
-                        </div>
-                    ))}
+                {/* Logo Grid Slider */}
+                <div className="overflow-hidden">
+                    <div
+                        className="flex transition-transform duration-700 ease-in-out"
+                        style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+                    >
+                        {slides.map((group, slideIdx) => (
+                            <div
+                                key={slideIdx}
+                                className="w-full shrink-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 border-t border-l border-slate-200"
+                            >
+                                {group.map((client, idx) => (
+                                    <div
+                                        key={client.id ?? idx}
+                                        className="h-20 bg-white hover:bg-slate-50 border-r border-b border-slate-200 flex items-center justify-center p-4 transition-colors"
+                                    >
+                                        {client.image ? (
+                                            <img
+                                                src={client.image}
+                                                alt={client.name}
+                                                className="max-h-10 w-auto object-contain transition-all"
+                                            />
+                                        ) : (
+                                            <span
+                                                className={`text-xs sm:text-sm font-extrabold tracking-wider uppercase text-center ${
+                                                    client.color || 'text-[#0B2847]'
+                                                }`}
+                                            >
+                                                {client.name}
+                                            </span>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
                 </div>
+
+                {slides.length > 1 && (
+                    <div className="flex items-center justify-center gap-2 mt-6">
+                        {slides.map((_, idx) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setActiveSlide(idx)}
+                                aria-label={`Slide ${idx + 1}`}
+                                className={`h-2 rounded-full transition-all cursor-pointer ${
+                                    activeSlide === idx ? 'w-6 bg-[#F26522]' : 'w-2 bg-slate-300'
+                                }`}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </section>
     );

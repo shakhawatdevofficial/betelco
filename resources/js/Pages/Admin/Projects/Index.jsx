@@ -4,6 +4,7 @@ import { Plus, Pencil, Trash2, X, Upload, CheckCircle2, XCircle } from 'lucide-r
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
 import RichTextEditor from '../../../Components/Admin/RichTextEditor';
+import SeoFields from '../../../Components/Admin/SeoFields';
 import Pagination from '../../../Components/Common/Pagination';
 
 export default function Index({ projects = [], status }) {
@@ -22,6 +23,9 @@ export default function Index({ projects = [], status }) {
         image: null,
         sort_order: 0,
         is_active: true,
+        meta_title: '',
+        meta_keywords: '',
+        meta_description: '',
     });
 
     const openCreate = () => {
@@ -44,6 +48,9 @@ export default function Index({ projects = [], status }) {
             image: null,
             sort_order: item.sort_order ?? 0,
             is_active: Boolean(item.is_active),
+            meta_title: item.meta_title || '',
+            meta_keywords: item.meta_keywords || '',
+            meta_description: item.meta_description || '',
         });
         setPreview(item.image);
         setModalOpen(true);
@@ -128,7 +135,7 @@ export default function Index({ projects = [], status }) {
 
             {modalOpen && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
                         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                             <h3 className="text-base font-bold text-[#0B2847]">{editing ? 'Edit Project' : 'Add Project'}</h3>
                             <button type="button" onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer"><X className="w-5 h-5" /></button>
@@ -166,6 +173,7 @@ export default function Index({ projects = [], status }) {
                                 <label className="block text-xs font-bold text-[#0B2847] mb-1">Description</label>
                                 <RichTextEditor value={data.description} onChange={(val) => setData('description', val)} />
                             </div>
+                            <SeoFields data={data} setData={setData} />
                             <div className="flex items-center justify-between pt-2">
                                 <div className="flex items-center gap-4">
                                     <div>

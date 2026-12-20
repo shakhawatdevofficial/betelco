@@ -5,6 +5,7 @@ import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../Components/Common/ConfirmModal';
 import Pagination from '../../../Components/Common/Pagination';
 import RichTextEditor from '../../../Components/Admin/RichTextEditor';
+import SeoFields from '../../../Components/Admin/SeoFields';
 
 export default function Index({ products = [], categories = [], status }) {
     const [modalOpen, setModalOpen] = useState(false);
@@ -20,6 +21,9 @@ export default function Index({ products = [], categories = [], status }) {
         image: null,
         sort_order: 0,
         is_active: true,
+        meta_title: '',
+        meta_keywords: '',
+        meta_description: '',
     });
 
     const openCreate = () => {
@@ -41,6 +45,9 @@ export default function Index({ products = [], categories = [], status }) {
             image: null,
             sort_order: item.sort_order ?? 0,
             is_active: Boolean(item.is_active),
+            meta_title: item.meta_title || '',
+            meta_keywords: item.meta_keywords || '',
+            meta_description: item.meta_description || '',
         });
         setPreview(item.image);
         setModalOpen(true);
@@ -204,6 +211,7 @@ export default function Index({ products = [], categories = [], status }) {
                                     onChange={(html) => setData('short_description', html)}
                                 />
                             </div>
+                            <SeoFields data={data} setData={setData} />
                             <div className="flex items-center justify-between pt-2">
                                 <div className="flex items-center gap-4">
                                     <div>

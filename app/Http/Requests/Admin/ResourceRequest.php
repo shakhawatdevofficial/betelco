@@ -16,6 +16,7 @@ class ResourceRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
+            'section' => ['nullable', 'string', 'in:projects,general'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['boolean'],
         ];

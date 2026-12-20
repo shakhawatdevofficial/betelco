@@ -11,6 +11,7 @@ export default function Index({ settings, status }) {
         site_title: settings?.site_title || 'Betelco',
         logo: null,
         favicon: null,
+        brochure_pdf: null,
         meta_title: settings?.meta_title || '',
         meta_description: settings?.meta_description || '',
         meta_keywords: settings?.meta_keywords || '',
@@ -113,6 +114,38 @@ export default function Index({ settings, status }) {
                                 </label>
                             </div>
                             {errors.favicon && <p className="text-xs text-red-600 mt-1">{errors.favicon}</p>}
+                        </div>
+
+                        <div className="sm:col-span-2 pt-2 border-t border-slate-100">
+                            <label className="block text-xs font-bold uppercase text-[#0B2847] mb-2">
+                                Company Brochure (PDF)
+                            </label>
+                            <div className="flex flex-wrap items-center gap-3">
+                                <label className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B2847] px-4 py-2 rounded-lg cursor-pointer">
+                                    <Upload className="w-4 h-4 text-[#F26522]" />
+                                    <span>{data.brochure_pdf ? data.brochure_pdf.name : 'Upload Brochure PDF'}</span>
+                                    <input
+                                        type="file"
+                                        accept="application/pdf"
+                                        onChange={(e) => {
+                                            const f = e.target.files[0];
+                                            if (f) setData('brochure_pdf', f);
+                                        }}
+                                        className="hidden"
+                                    />
+                                </label>
+                                {settings?.brochure_pdf && (
+                                    <a
+                                        href={settings.brochure_pdf}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-xs font-semibold text-[#F26522] hover:underline"
+                                    >
+                                        View Current Brochure PDF
+                                    </a>
+                                )}
+                            </div>
+                            {errors.brochure_pdf && <p className="text-xs text-red-600 mt-1">{errors.brochure_pdf}</p>}
                         </div>
                     </div>
 

@@ -4,7 +4,10 @@ import PublicLayout from '../../Layouts/PublicLayout';
 export default function Page({ page }) {
     return (
         <PublicLayout>
-            <Head title={`${page.title} - Betelco`} />
+            <Head title={page.meta_title || `${page.title} - Betelco`}>
+                {page.meta_keywords && <meta name="keywords" content={page.meta_keywords} />}
+                {page.meta_description && <meta name="description" content={page.meta_description} />}
+            </Head>
 
             <div className="bg-[#0B2847] text-white py-12 text-center px-4">
                 <h1 className="text-3xl sm:text-4xl font-extrabold">{page.title}</h1>

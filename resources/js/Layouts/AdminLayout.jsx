@@ -51,6 +51,7 @@ const navGroups = [
             { label: 'Photo Gallery', href: '/admin/photo-gallery', icon: Images },
             { label: 'Careers', href: '/admin/careers', icon: Briefcase },
             { label: 'Pages', href: '/admin/pages', icon: FileText },
+            { label: 'Resources (PDF)', href: '/admin/resources', icon: FileText },
         ],
     },
     {

@@ -23,7 +23,7 @@ class SiteSettingController extends Controller
     public function update(SiteSettingRequest $request): RedirectResponse
     {
         $settings = SiteSetting::firstOrFail();
-        $data = $request->safe()->except(['logo', 'favicon']);
+        $data = $request->safe()->except(['logo', 'favicon', 'brochure_pdf']);
 
         if ($request->hasFile('logo')) {
             if ($settings->logo && str_starts_with($settings->logo, '/storage/')) {
@@ -37,6 +37,13 @@ class SiteSettingController extends Controller
                 Storage::disk('public')->delete(str_replace('/storage/', '', $settings->favicon));
             }
             $data['favicon'] = '/storage/' . $request->file('favicon')->store('settings', 'public');
+        }
+
+        if ($request->hasFile('brochure_pdf')) {
+            if ($settings->brochure_pdf && str_starts_with($settings->brochure_pdf, '/storage/')) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $settings->brochure_pdf));
+            }
+            $data['brochure_pdf'] = '/storage/' . $request->file('brochure_pdf')->store('settings', 'public');
         }
 
         $settings->update($data);

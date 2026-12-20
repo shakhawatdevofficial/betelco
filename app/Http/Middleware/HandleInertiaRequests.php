@@ -55,7 +55,7 @@ class HandleInertiaRequests extends Middleware
             'contact' => fn () => ContactSetting::first(),
             'productCategories' => fn () => ProductCategory::orderBy('sort_order')->get(['id', 'name', 'slug']),
             'siteSettings' => fn () => SiteSetting::first(),
-            'brochureUrl' => fn () => Resource::where('is_active', true)->orderBy('sort_order')->value('file_path'),
+            'brochureUrl' => fn () => Resource::where('is_active', true)->where('section', 'projects')->orderBy('sort_order')->value('file_path') ?: SiteSetting::first()?->brochure_pdf ?: Resource::where('is_active', true)->orderBy('sort_order')->value('file_path'),
             'socialLinks' => fn () => SocialLink::where('is_active', true)->orderBy('sort_order')->get(),
             'notifications' => fn () => $request->user()
                 ? [
