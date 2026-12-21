@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Bold, Italic, Underline, List, ListOrdered, Heading2, Heading3, Link as LinkIcon } from 'lucide-react';
+import { Bold, Italic, Underline, List, ListOrdered, Heading2, Heading3, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
 
 export default function RichTextEditor({ value = '', onChange }) {
     const editorRef = useRef(null);
+    const fileInputRef = useRef(null);
 
     useEffect(() => {
         if (editorRef.current && editorRef.current.innerHTML !== value) {
@@ -20,6 +21,23 @@ export default function RichTextEditor({ value = '', onChange }) {
     const addLink = () => {
         const url = prompt('Enter URL:');
         if (url) exec('createLink', url);
+    };
+
+    const handleImageUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (editorRef.current) {
+                editorRef.current.focus();
+                exec(
+                    'insertHTML',
+                    `<img src="${reader.result}" alt="" style="max-width:100%;height:auto;border-radius:8px;margin:12px 0;" />`
+                );
+            }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
     };
 
     return (
@@ -52,6 +70,16 @@ export default function RichTextEditor({ value = '', onChange }) {
                 <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={addLink} title="Insert Link" className="p-1.5 rounded hover:bg-slate-200 text-slate-700 cursor-pointer">
                     <LinkIcon className="w-4 h-4" />
                 </button>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => fileInputRef.current?.click()} title="Insert Image" className="p-1.5 rounded hover:bg-slate-200 text-slate-700 cursor-pointer">
+                    <ImageIcon className="w-4 h-4" />
+                </button>
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                />
             </div>
 
             {/* Editable Area */}

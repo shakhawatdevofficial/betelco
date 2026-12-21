@@ -1,10 +1,35 @@
 import { useState } from 'react';
 import { Play, X } from 'lucide-react';
 
+function getEmbedUrl(url) {
+    if (!url) return '';
+    try {
+        const parsed = new URL(url);
+        let videoId = '';
+        if (parsed.hostname.includes('youtu.be')) {
+            videoId = parsed.pathname.slice(1);
+        } else if (parsed.hostname.includes('youtube.com')) {
+            if (parsed.pathname.startsWith('/embed/')) {
+                videoId = parsed.pathname.split('/embed/')[1]?.split('/')[0];
+            } else {
+                videoId = parsed.searchParams.get('v') || '';
+            }
+        }
+        if (videoId) {
+            return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        }
+    } catch {
+        // Return original URL if parsing fails
+    }
+    return url;
+}
+
 export default function FounderMessage({ founder }) {
     const [videoOpen, setVideoOpen] = useState(false);
 
     if (!founder) return null;
+
+    const embedUrl = getEmbedUrl(founder.video_url);
 
     return (
         <section className="grid grid-cols-1 lg:grid-cols-2">
@@ -30,7 +55,7 @@ export default function FounderMessage({ founder }) {
                 <div className="absolute inset-0 bg-amber-900/35 flex items-center justify-center">
                     <button
                         type="button"
-                        onClick={() => founder.video_url && setVideoOpen(true)}
+                        onClick={() => setVideoOpen(true)}
                         aria-label="Play Founder Message"
                         className="w-16 h-16 rounded-full border-2 border-white bg-black/30 hover:bg-[#F26522] hover:border-[#F26522] text-white flex items-center justify-center shadow-xl transition-colors cursor-pointer"
                     >
@@ -40,22 +65,38 @@ export default function FounderMessage({ founder }) {
             </div>
 
             {/* Video Modal */}
-            {videoOpen && founder.video_url && (
-                <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-                    <div className="relative w-full max-w-3xl aspect-video bg-black rounded-xl overflow-hidden">
+            {videoOpen && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+                    onClick={() => setVideoOpen(false)}
+                >
+                    <div
+                        className="relative w-full max-w-3xl bg-white rounded-md shadow-2xl p-4 sm:p-6 pt-10"
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         <button
                             type="button"
                             onClick={() => setVideoOpen(false)}
-                            className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#F26522] cursor-pointer"
+                            aria-label="Close Video"
+                            className="absolute top-2.5 right-3 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
                         >
                             <X className="w-5 h-5" />
                         </button>
-                        <iframe
-                            src={founder.video_url}
-                            title="Founder Message Video"
-                            className="w-full h-full"
-                            allowFullScreen
-                        />
+                        <div className="w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
+                            {embedUrl ? (
+                                <iframe
+                                    src={embedUrl}
+                                    title="Founder Message Video"
+                                    className="w-full h-full"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                />
+                            ) : (
+                                <p className="text-slate-300 text-sm px-6 text-center">
+                                    No video URL configured yet. Please add a YouTube video URL in the Admin Panel under Founder&apos;s Message.
+                                </p>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}
